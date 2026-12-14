@@ -1,0 +1,2 @@
+# Giữ nguyên từng byte cho các tệp Prolog (tránh Git tự đổi LF <-> CRLF làm sai mã băm lexicon.pl & corpus_seed.pl)
+*.pl -text

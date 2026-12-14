@@ -1,0 +1,9 @@
+# Bỏ qua bản trùng ở thư mục gốc (đã có trong 3123411132_3123411199_DCG/ và Phan_cong_nhom_3123411132_3123411199.docx)
+/corpus_seed.pl
+/lexicon.pl
+/Phan cong NNMT.docx
+
+# File tạm Word / hệ điều hành
+~$*.docx
+Thumbs.db
+.DS_Store
