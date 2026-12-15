@@ -39,13 +39,33 @@ test_case(t06, ['nam', 'đang', 'làm việc', 'trong', 'lớp'],
        vp(advp(adv('đang')), v('làm việc')), pp(p('trong'), np(n('lớp'))))]).
 
 % Cặp tối thiểu t07/t08: ràng buộc phó từ mức độ 'rất' chỉ đi trước 'thích'
-% t07: bị bác bỏ vì 'rất' đứng trước ngoại động từ thường 'đọc'
 test_case(t07, ['lan', 'rất', 'đọc', 'sách'], []).
-
-% t08: câu đối chứng đúng (chỉ đổi 1 từ 'đọc' -> 'thích')
 test_case(t08, ['lan', 'rất', 'thích', 'sách'],
     [s(np(pn('lan')), vp(advp(adv('rất')), v('thích'), np(n('sách'))))]).
 
 
-% --- PHẦN THÀNH VIÊN 2 (3123411199): Cặp chuỗi bị bác bỏ - câu đối chứng (>= 3 cặp) ---
-% TODO:
+% --- PHẦN THÀNH VIÊN 2 (3123411199): Cặp chuỗi bị bác bỏ - câu đối chứng (t10-t15) & câu mơ hồ (t16) ---
+
+% Cặp 1 (t10/t11): ràng buộc unit_for/2 giữa danh từ chỉ đơn vị và danh từ
+test_case(t10, ['lan', 'đọc', 'tờ', 'sách'], []).
+test_case(t11, ['lan', 'đọc', 'tờ', 'báo'],
+    [s(np(pn('lan')), vp(v('đọc'), np(un('tờ'), n('báo'))))]).
+
+% Cặp 2 (t12/t13): danh từ xưng hô 'anh' chỉ đứng trước danh từ chỉ người (person_noun)
+test_case(t12, ['anh', 'lan', 'đọc', 'sách'], []).
+test_case(t13, ['anh', 'sinh viên', 'đọc', 'sách'],
+    [s(np(n('anh'), np(n('sinh viên'))), vp(v('đọc'), np(n('sách'))))]).
+
+% Cặp 3 (t14/t15): trật tự hậu bổ ngữ trong NP (ADJP đứng trước DEM)
+test_case(t14, ['lan', 'đọc', 'sách', 'này', 'mới'], []).
+test_case(t15, ['lan', 'đọc', 'sách', 'mới', 'này'],
+    [s(np(pn('lan')), vp(v('đọc'), np(n('sách'), adjp(adj('mới')), dem('này'))))]).
+
+% Câu mơ hồ bổ sung (t16): NP có tính từ + PP gắn vào VP hoặc S
+test_case(t16, ['lan', 'đọc', 'sách', 'mới', 'ở', 'thư viện'],
+    [s(np(pn('lan')),
+       vp(v('đọc'), np(n('sách'), adjp(adj('mới'))),
+          pp(p('ở'), np(n('thư viện'))))),
+     s(np(pn('lan')),
+       vp(v('đọc'), np(n('sách'), adjp(adj('mới')))),
+       pp(p('ở'), np(n('thư viện'))))]).

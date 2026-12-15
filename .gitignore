@@ -3,6 +3,9 @@
 /lexicon.pl
 /Phan cong NNMT.docx
 
+# File nháp báo cáo cũ
+/Bao_cao_phan_TV1_*.docx
+
 # File tạm Word / hệ điều hành
 ~$*.docx
 Thumbs.db

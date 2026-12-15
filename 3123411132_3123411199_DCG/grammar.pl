@@ -11,7 +11,6 @@
 % ============================================================================
 
 % --- PHẦN THÀNH VIÊN 1 (3123411132): S, VP, PP, ADVP, ADVP_TIME, NEG, V, P (H1, H2, H4, H5) ---
-% TODO: Viết các luật DCG cho s//1, vp//..., pp//..., advp//..., advp_time//..., neg//..., v//..., p//...
 
 s(s(NP, VP))                    --> np(NP, _), vp(VP).
 s(s(NP, VP, PP))                --> np(NP, _), vp(VP), pp(PP).
@@ -50,7 +49,6 @@ vp(vp(NEG, V, Comp, PP))        --> neg(NEG), v(V, vp_complement_verb), vp_comp(
 vp_comp(vp(V))                  --> v(V, intransitive).
 vp_comp(vp(V, Obj))             --> v(V, transitive), np(Obj, _).
 
-
 advp(advp(adv(W)), aspect)      --> [W], { entry(W, aspect_adverb) }.
 advp(advp(adv(W)), degree)      --> [W], { entry(W, degree_adverb) }.
 
@@ -64,12 +62,43 @@ p(p(W))                         --> [W], { entry(W, preposition) }.
 pp(pp(P, NP))                   --> p(P), np(NP, _).
 
 % --- PHẦN THÀNH VIÊN 2 (3123411199): NP, ADJP, DET, CD, UN, N, PN, DEM (H3) ---
-% TODO: Viết các luật DCG cho np//..., adjp//..., det//..., cd//..., un//..., n//..., pn//..., dem//...
+% NType: proper | person | object | place
+
 np(np(PN), proper)              --> pn(PN).
-np(np(N), common)               --> n(N).
+np(np(D, NP), Type)             --> det(D), np_title(NP, Type).
+np(T, Type)                     --> np_title(T, Type).
+
+np_title(np(N, NP), person)     --> title(N), np_core(NP, person).
+np_title(T, Type)               --> np_core(T, Type).
+
+np_core(np(N), Type)            --> n(N, _, Type).
+np_core(np(N, A), Type)         --> n(N, _, Type), adjp(A).
+np_core(np(N, D), Type)         --> n(N, _, Type), dem(D).
+np_core(np(N, A, D), Type)      --> n(N, _, Type), adjp(A), dem(D).
+np_core(NP, Type)               --> np_unit(NP, Type).
+np_core(np(NP, A), Type)        --> np_unit(NP, Type), adjp(A).
+np_core(np(NP, D), Type)        --> np_unit(NP, Type), dem(D).
+np_core(np(NP, A, D), Type)     --> np_unit(NP, Type), adjp(A), dem(D).
+
+np_unit(np(Un, N), Type)        --> un(Un, U), n(N, W, Type), { unit_for(U, W) }.
+
+adjp(adjp(A))                   --> adj(A).
+adjp(adjp(Adv, A))              --> degree(Adv), adj(A).
+
 pn(pn(W))                       --> [W], { entry(W, proper_name) }.
 pn(pn(W))                       --> [W], { entry(W, pronoun) }.
-n(n(W))                         --> [W], { entry(W, person_noun) }.
-n(n(W))                         --> [W], { entry(W, place_noun) }.
-n(n(W))                         --> [W], { entry(W, object_noun) }.
 
+title(n(W))                     --> [W], { entry(W, title_noun) }.
+
+n(n(W), W, person)              --> [W], { entry(W, person_noun) }.
+n(n(W), W, object)              --> [W], { entry(W, object_noun) }.
+n(n(W), W, place)               --> [W], { entry(W, place_noun) }.
+
+un(un(U), U)                    --> [U], { entry(U, unit_noun) }.
+
+det(det(D))                     --> [D], { entry(D, determiner) }.
+det(det(cd(C)))                 --> [C], { entry(C, cardinal) }.
+
+adj(adj(A))                     --> [A], { entry(A, adjective) }.
+degree(adv(W))                  --> [W], { entry(W, degree_adverb) }.
+dem(dem(D))                     --> [D], { entry(D, demonstrative) }.
